@@ -38,8 +38,18 @@
   // ── analytics, loaded only on acceptance ─────────────────────────────
   var analyticsLoaded = false;
 
+  // Only the live site reports to Google Analytics. Test and preview copies
+  // (protest.opensourcecharisma.com, *.vercel.app) would otherwise count as
+  // live visitors in the Open-Source Charisma property.
+  var LIVE_HOSTS = ['opensourcecharisma.com', 'www.opensourcecharisma.com'];
+  var isLive = LIVE_HOSTS.indexOf(window.location.hostname) !== -1;
+
   function loadAnalytics() {
     if (analyticsLoaded) return;
+    if (!isLive) {
+      console.info('[consent] analytics skipped on ' + window.location.hostname + ' (not the live site)');
+      return;
+    }
     analyticsLoaded = true;
 
     window.dataLayer = window.dataLayer || [];
